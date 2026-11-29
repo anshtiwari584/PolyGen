@@ -52,3 +52,47 @@ triangular meshes and 3D mesh properties.
 - Learned how triangular meshes work.
 - Understood OBJ and GLB file formats.
 - Explored basic Trimesh mesh properties.
+
+## Day 3 — Reusable Image-to-Mesh Function
+Objective
+Create a reusable Python function that converts a 2D image into a 3D mesh using TripoSR.
+## Tasks Completed
+- Studied TripoSR's original run.py implementation.
+- Understood pretrained model loading and caching.
+- Studied background removal and image preprocessing.
+- Studied AI inference and mesh extraction.
+- Created backend/app/pipeline/image2mesh.py.
+- Implemented get_model() with model caching.
+- Implemented image_to_mesh() for image-to-3D conversion.
+- Successfully loaded the pretrained TripoSR model using a Tesla T4 GPU.
+- Tested the reusable function on three example images.
+- Exported three OBJ files.
+- Inspected generated meshes using Trimesh.
+## Test Results
+Model	Execution Time	File Size	Vertices	Triangles
+Chair	10.69 sec	4443.06 KB	42152	84158
+Hamburger	7.87 sec	5902.82 KB	55710	111149
+Teapot	58.73 sec	4323.47 KB	41056	81979
+
+## Technical Observations
+- TripoSR model caching worked successfully.
+- The cached model was reused for all three images.
+- All three images generated readable OBJ meshes.
+- All three meshes reported Watertight: False.
+- Mesh geometry was inspected using Trimesh.
+- Experiments were conducted using Google Colab with a Tesla T4 GPU.
+## Problems Encountered
+- Initial TripoSR checkpoint-loading mismatch.
+- Corrected the Transformers and OmegaConf versions for compatibility testing.
+- Colab runtime restarts caused temporary files to disappear.
+- Restored the Python module using Google Drive backup.
+## Learning Outcomes
+- Learned how to load and reuse pretrained AI models.
+- Understood background removal and image preprocessing.
+- Learned how TripoSR performs inference.
+- Understood 3D mesh extraction and OBJ export.
+- Learned to create a reusable image-to-3D Python module.
+## Day 3 Conclusion
+Successfully implemented and tested the reusable image_to_mesh() function on three different example images.
+## Day 4 Preparation
+Prepare the text-to-image generation module according to the project roadmap.</WritingBlock>
