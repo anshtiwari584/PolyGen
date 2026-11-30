@@ -96,3 +96,63 @@ Teapot	58.73 sec	4323.47 KB	41056	81979
 Successfully implemented and tested the reusable image_to_mesh() function on three different example images.
 ## Day 4 Preparation
 Prepare the text-to-image generation module according to the project roadmap.</WritingBlock>
+
+## Day 4 — Text-to-Image Generation
+
+### Objective
+Develop a reusable text-to-image generation module using SDXL Turbo to generate high-quality object images for the PolyGen image-to-3D pipeline.
+
+### Tasks Completed
+- Configured Google Colab with GPU acceleration.
+- Installed Diffusers, Transformers, Accelerate and Safetensors.
+- Studied the SDXL Turbo image-generation pipeline.
+- Created `backend/app/pipeline/text2image.py`.
+- Implemented `get_pipe()` for model loading and caching.
+- Implemented `text_to_image()` for reusable image generation.
+- Created a 3D-friendly prompt template.
+- Generated 10 different object images.
+- Resized all 10 images to 512 × 512 pixels.
+- Optimized all images to below 300 KB each.
+- Saved the optimized images inside `docs/prompts/`.
+
+### Generated Image Dataset
+
+| No. | Object | Filename |
+|---:|---|---|
+| 1 | Sword | sword.jpg |
+| 2 | Wooden chair | wooden_chair.jpg |
+| 3 | Potion bottle | potion_bottle.jpg |
+| 4 | Treasure chest | treasure_chest.jpg |
+| 5 | Lantern | lantern.jpg |
+| 6 | Boots | boots.jpg |
+| 7 | Helmet | helmet.jpg |
+| 8 | Mug | mug.jpg |
+| 9 | Tree stump | tree_stump.jpg |
+| 10 | Supply crate | supply_crate.jpg |
+
+### Image Optimization
+- Total generated images: 10
+- Image dimensions: 512 × 512 pixels
+- All selected images are below 300 KB.
+- Image format: JPG
+
+### Technical Implementation
+- Model: SDXL Turbo
+- Model identifier: `stabilityai/sdxl-turbo`
+- Library: Hugging Face Diffusers
+- Execution environment: Google Colab
+- GPU: NVIDIA Tesla T4
+
+### Learning Outcomes
+- Learned text-to-image generation using diffusion models.
+- Understood pretrained image-generation pipelines.
+- Learned model caching and GPU-based inference.
+- Learned prompt engineering for 3D-friendly images.
+- Understood image resizing and JPEG optimization.
+- Prepared a ten-image dataset for future image-to-3D conversion.
+
+### Day 4 Conclusion
+Successfully implemented a reusable text-to-image generation module and generated ten optimized object images for the PolyGen project.
+
+### Day 5 Preparation
+Integrate text-to-image generation with the existing image-to-mesh module to create an automated text-to-3D pipeline.
