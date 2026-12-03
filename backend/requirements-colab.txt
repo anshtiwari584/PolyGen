@@ -1,0 +1,15 @@
+# PolyGen Colab dependencies
+# Keep the existing CUDA-enabled PyTorch installation.
+
+diffusers==0.24.0
+transformers==4.36.2
+huggingface-hub==0.19.4
+tokenizers==0.15.0
+accelerate==0.24.1
+safetensors
+
+omegaconf==2.3.0
+antlr4-python3-runtime==4.9.3
+rembg[cpu]
+trimesh==5.2.2
+einops
