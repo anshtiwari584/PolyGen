@@ -281,3 +281,61 @@ It will be replaced with a generated PolyGen model after Day 5 is completed.
 - Display the generated AI mesh in the browser.
 - Complete the Week 1 benchmark.
 
+## Day 8 — UV Unwrapping with Xatlas
+
+### Goal
+Understand UV unwrapping and apply a checkerboard texture to a 3D sphere using Xatlas.
+
+### Work Completed
+
+1. Installed Xatlas in Google Colab using Python 3.13.
+2. Installed and verified Trimesh, NumPy and Pillow.
+3. Inspected the original Day 1 sphere (`ball.glb`).
+4. Created `backend/app/pipeline/uv_unwrap.py`.
+5. Implemented the `uv_unwrap(mesh)` function using Xatlas.
+6. Generated UV coordinates for the sphere.
+7. Created a 512 × 512 checkerboard texture.
+8. Attached the checkerboard texture to the UV-unwrapped mesh.
+9. Exported the textured sphere as `ball_uv_checkerboard.glb`.
+10. Reloaded and verified the exported GLB using Trimesh.
+11. Imported the exported GLB into Blender and successfully inspected the checkerboard texture.
+
+### Experimental Results
+
+| Property | Original Mesh | UV-Unwrapped Mesh |
+|---|---:|---:|
+| Vertices | 642 | 791 |
+| Triangles | 1,280 | 1,280 |
+| UV Coordinates | Not available | 791 × 2 |
+| Texture | None | 512 × 512 |
+| Exported GLB size | — | 33.8 KB |
+
+### Observations
+
+- Xatlas successfully generated UV coordinates.
+- Vertex count increased because Xatlas duplicates vertices along UV seams.
+- Triangle count remained unchanged.
+- UV coordinates were within the required 0–1 range.
+- Checkerboard texture was successfully attached and exported.
+- The resulting GLB opened correctly in Blender.
+
+### Output Files
+
+- `backend/app/pipeline/uv_unwrap.py`
+- `outputs/day8/ball_uv_checkerboard.glb`
+- `outputs/day8/checkerboard.png`
+
+### Conclusion
+
+Day 8 was successfully completed. Xatlas UV unwrapping, checkerboard texture mapping and GLB export were tested and visually verified in Blender.
+
+### GitHub Commit
+
+`feat: xatlas UV unwrap with checkerboard test`
+
+### Tomorrow
+
+Implement mesh cleanup, quick polygon decimation and UV unwrapping for an AI-generated mesh.
+
+
+
