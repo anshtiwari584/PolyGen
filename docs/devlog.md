@@ -377,5 +377,85 @@ UV unwrapping time: 0.068 seconds.
 ### Conclusion
 The cleanup, decimation and UV-unwrapping workflow was successfully tested using the Day 1 sphere. AI-generated mesh validation remains pending.
 
+## Day 10 — Bake Vertex Colours into UV Texture
 
+### Goal
+Transfer vertex colours from a high-poly 3D mesh to a 2D texture mapped onto a low-poly UV-unwrapped mesh.
+
+### Work Completed
+
+1. Installed and verified Trimesh, SciPy, NumPy and Pillow in Google Colab.
+2. Inspected the original high-poly sphere and low-poly UV-unwrapped sphere.
+3. Discovered that the original sphere contained only one uniform grey vertex colour.
+4. Created `backend/app/pipeline/bake.py`.
+5. Implemented the `bake_vertex_colors(low, high, size)` function.
+6. Converted UV coordinates into texture pixel coordinates.
+7. Used barycentric interpolation to calculate 3D positions corresponding to UV pixels.
+8. Used SciPy's `cKDTree` to find the nearest high-poly vertex.
+9. Transferred RGB colours from the high-poly mesh to the texture.
+10. Generated a boolean mask to track pixels covered by UV triangles.
+11. Tested the baking implementation using a synthetic RGB gradient.
+12. Attached the generated texture to the low-poly UV mesh.
+13. Exported the textured mesh as a GLB file.
+14. Reloaded the exported GLB using Trimesh and verified its UV coordinates and texture.
+
+### Experimental Results
+
+| Measurement | Result |
+|---|---:|
+| Texture resolution | 512 × 512 |
+| Filled pixels | 163,177 |
+| UV coverage | 62.25% |
+| Unique baked colours | 642 |
+| Baking execution time | 0.300 seconds |
+| Low-poly vertices | 518 |
+| Low-poly faces | 800 |
+
+### Output Files
+
+- `backend/app/pipeline/bake.py`
+- `outputs/day10/baked_texture_synthetic_test.png`
+- `outputs/day10/ball_baked_texture_test.glb`
+- `outputs/day10/day10_metrics.json` (if generated and saved)
+
+### Important Observation
+
+The original Day 1 sphere contained 642 vertices, but all vertices had the same grey colour: `[102, 102, 102, 255]`.
+
+To test the baking algorithm, a synthetic RGB gradient was assigned using the normalised X, Y and Z vertex positions.
+
+The resulting texture contained multiple coloured UV islands and was successfully exported.
+
+The black regions outside the UV islands represent pixels that were not covered by mesh triangles. Texture padding will be addressed in Day 11.
+
+**This was a synthetic colour-baking test, not a genuine TripoSR vertex-colour bake.**
+
+### Current Status
+
+- [x] Implement the vertex-colour baking function.
+- [x] Test barycentric interpolation.
+- [x] Test nearest-vertex colour lookup using KD-tree.
+- [x] Generate a 512 × 512 texture.
+- [x] Attach the texture to the UV-unwrapped mesh.
+- [x] Export and reload the textured GLB.
+- [ ] Validate baking using genuine TripoSR vertex colours.
+- [ ] Improve UV island borders with texture padding.
+- [ ] Visually validate the textured GLB in Blender and the browser.
+
+### Conclusion
+
+The high-to-low colour-baking algorithm has been implemented and successfully tested using synthetic vertex colours. The resulting textured GLB preserves its UV coordinates and mesh geometry.
+
+A genuine TripoSR colour-baking test remains pending until the complete Day 5 AI generation pipeline produces a mesh with meaningful vertex colours.
+
+### Next Steps
+
+- Implement texture padding to reduce dark lines around UV islands.
+- Create a reusable textured GLB export function.
+- Update the React viewer to display textured GLB models.
+- Validate the textured model from multiple viewing angles.
+
+### Planned GitHub Commit
+
+`feat: bake vertex colours into UV texture`
 

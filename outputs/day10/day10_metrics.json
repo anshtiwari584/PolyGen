@@ -1,0 +1,11 @@
+{
+    "test_model": "Day 1 sphere",
+    "colour_source": "Synthetic RGB gradient",
+    "is_triporsr_colour_bake": false,
+    "texture_resolution": "512x512",
+    "filled_pixels": 163177,
+    "uv_coverage_percent": 62.25,
+    "unique_baked_colours": 642,
+    "baking_time_seconds": 0.3,
+    "glb": "ball_baked_texture_test.glb"
+}
