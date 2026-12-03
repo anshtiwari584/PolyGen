@@ -1,0 +1,14 @@
+{
+    "test_model": "Day 1 sphere",
+    "raw_faces": 1280,
+    "cleaned_faces": 1280,
+    "decimated_faces": 800,
+    "vertices_after_uv": 518,
+    "uv_unwrap_seconds": 0.068,
+    "face_reduction_percent": 37.5,
+    "uv_coordinates": [
+        518,
+        2
+    ],
+    "glb_size_kb": 20.79
+}

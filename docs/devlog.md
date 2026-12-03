@@ -337,5 +337,45 @@ Day 8 was successfully completed. Xatlas UV unwrapping, checkerboard texture map
 
 Implement mesh cleanup, quick polygon decimation and UV unwrapping for an AI-generated mesh.
 
+## Day 9 — Mesh Cleanup, Decimation and UV Unwrapping
+
+### Completed
+- Created backend/app/pipeline/cleanup.py.
+- Implemented disconnected component filtering.
+- Implemented duplicate vertex merging.
+- Removed degenerate faces and unused vertices.
+- Applied hole filling and normal repair.
+- Tested cleanup using the original Day 1 sphere.
+- Implemented QEM mesh decimation using Trimesh.
+- Reduced the test sphere from 1,280 to 800 faces.
+- Achieved 37.50% face reduction.
+- Applied Xatlas UV unwrapping to the decimated mesh.
+- Exported and reloaded the UV-unwrapped GLB.
+
+### Experimental Results
+
+| Stage | Vertices | Faces |
+|---|---:|---:|
+| Raw sphere | 642 | 1,280 |
+| Cleaned sphere | 642 | 1,280 |
+| Decimated sphere | 402 | 800 |
+| UV-unwrapped sphere | 518 | 800 |
+
+UV unwrapping time: 0.068 seconds.
+
+### Output Files
+- outputs/day9/ball_raw.ply
+- outputs/day9/ball_clean.ply
+- outputs/day9/ball_decimated.ply
+- outputs/day9/ball_decimated_uv.glb
+- outputs/day9/day9_metrics.json
+
+### Pending
+- Validate cleanup, decimation and UV unwrapping on an actual TripoSR-generated AI mesh.
+- Preserve the original AI mesh and its vertex colours.
+
+### Conclusion
+The cleanup, decimation and UV-unwrapping workflow was successfully tested using the Day 1 sphere. AI-generated mesh validation remains pending.
+
 
 
