@@ -1,54 +1,36 @@
 
 import { Suspense } from 'react';
-import { Canvas, useLoader } from '@react-three/fiber';
-import { Center, OrbitControls } from '@react-three/drei';
-import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
-import * as THREE from 'three';
+import { Canvas } from '@react-three/fiber';
+import { Center, OrbitControls, useGLTF } from '@react-three/drei';
 
-// Load and display the OBJ model
+const MODEL_URL = '/samples/ball_textured_padded_synthetic_test.glb';
+
 function Model({ url }) {
-  const object = useLoader(OBJLoader, url);
-
-  object.traverse((child) => {
-    if (child.isMesh) {
-      child.material = new THREE.MeshStandardMaterial({
-        color: '#b8c4d6',
-        roughness: 0.7,
-        metalness: 0.1,
-      });
-
-      child.castShadow = true;
-      child.receiveShadow = true;
-    }
-  });
+  const { scene } = useGLTF(url);
 
   return (
     <Center>
-      <primitive object={object} />
+      <primitive object={scene} />
     </Center>
   );
 }
 
-// Main 3D viewer
-export default function Viewer({ url }) {
+export default function Viewer({ url = MODEL_URL }) {
   return (
-    <Canvas camera={{ position: [2, 2, 3], fov: 45 }}>
-      <color attach="background" args={['#111827']} />
+    <Canvas
+      camera={{ position: [3, 3, 3], fov: 45 }}
+      style={{ width: '100%', height: '100%' }}
+    >
+      <color attach="background" args={['#101114']} />
 
-      {/* Lighting */}
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[3, 5, 2]} intensity={2} />
+      <ambientLight intensity={1.2} />
+      <directionalLight position={[5, 5, 5]} intensity={2} />
 
-      {/* 3D model */}
       <Suspense fallback={null}>
         <Model url={url} />
       </Suspense>
 
-      {/* Mouse-controlled camera */}
-      <OrbitControls
-        makeDefault
-        enableDamping
-      />
+      <OrbitControls makeDefault />
     </Canvas>
   );
 }

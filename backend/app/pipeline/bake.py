@@ -137,3 +137,77 @@ def bake_vertex_colors(low, high, size=1024):
     filled[xy[:, 1], xy[:, 0]] = True
 
     return img, filled
+
+def pad_texture(img, filled, iterations=6, return_mask=False):
+    """
+    Expand texture colours around UV islands to reduce dark seams.
+
+    Args:
+        img: RGB texture as a NumPy array.
+        filled: Boolean mask of pixels covered by UV triangles.
+        iterations: Number of padding iterations.
+        return_mask: Also return the updated coverage mask.
+
+    Returns:
+        Padded image, or (padded image, updated mask).
+    """
+
+    img = img.copy()
+    filled = filled.copy().astype(bool)
+
+    if img.ndim != 3 or img.shape[2] not in (3, 4):
+        raise ValueError("Image must be RGB or RGBA.")
+
+    if filled.shape != img.shape[:2]:
+        raise ValueError("Mask dimensions must match the image.")
+
+    if iterations < 0:
+        raise ValueError("Iterations cannot be negative.")
+
+    directions = [
+        (-1, 0), (1, 0),
+        (0, -1), (0, 1),
+        (-1, -1), (-1, 1),
+        (1, -1), (1, 1)
+    ]
+
+    for _ in range(iterations):
+
+        new_img = img.copy()
+        new_filled = filled.copy()
+
+        for dy, dx in directions:
+
+            src_img = np.roll(
+                img, (dy, dx), axis=(0, 1)
+            )
+
+            src_fill = np.roll(
+                filled, (dy, dx), axis=(0, 1)
+            )
+
+            # Prevent pixels wrapping around image edges.
+            if dy < 0:
+                src_fill[dy:, :] = False
+            elif dy > 0:
+                src_fill[:dy, :] = False
+
+            if dx < 0:
+                src_fill[:, dx:] = False
+            elif dx > 0:
+                src_fill[:, :dx] = False
+
+            # Copy colours into previously empty pixels.
+            take = (~new_filled) & src_fill
+
+            new_img[take] = src_img[take]
+            new_filled[take] = True
+
+        img = new_img
+        filled = new_filled
+
+    if return_mask:
+        return img, filled
+
+    return img
+

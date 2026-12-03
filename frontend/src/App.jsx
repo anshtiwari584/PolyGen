@@ -27,7 +27,7 @@ function App() {
         </div>
 
         <div className="viewer-container">
-          <Viewer url="/samples/box.obj" />
+          <Viewer url="/samples/ball_textured_padded_synthetic_test.glb" />
         </div>
 
         <div className="viewer-footer">

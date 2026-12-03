@@ -459,3 +459,38 @@ A genuine TripoSR colour-baking test remains pending until the complete Day 5 AI
 
 `feat: bake vertex colours into UV texture`
 
+
+## Day 11 — Texture Padding and Textured GLB Export
+
+### Completed
+- Implemented `pad_texture()` in `bake.py`.
+- Added texture padding with 6 iterations.
+- Saved the padded 512x512 synthetic test texture.
+- Created `export_glb.py` for textured GLB export.
+- Successfully exported a textured GLB model.
+- Verified PBRMaterial and texture presence after reloading the GLB.
+- Upgraded the React viewer to use Drei's `useGLTF`.
+- Successfully displayed the textured GLB sphere in the browser.
+- Captured three browser screenshots from different angles.
+
+### Test Results
+- Test model: UV-unwrapped sphere.
+- Vertices: 518.
+- Faces: 800.
+- UV coordinates: 518 x 2.
+- Material: PBRMaterial.
+- Texture: Present.
+- Exported GLB size: 62.23 KB.
+- Texture size: 512 x 512.
+
+### Important Notes
+- The sphere uses synthetic test colours, not genuine TripoSR vertex colours.
+- Genuine AI mesh texture baking and validation remain pending.
+
+### Day 11 Status
+- [x] Texture padding
+- [x] Textured GLB export
+- [x] GLB verification
+- [x] React GLB viewer
+- [x] Browser visualization
+- [x] Three screenshots captured
