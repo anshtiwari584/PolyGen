@@ -156,3 +156,103 @@ Successfully implemented a reusable text-to-image generation module and generate
 
 ### Day 5 Preparation
 Integrate text-to-image generation with the existing image-to-mesh module to create an automated text-to-3D pipeline.
+
+## Day 5 — Chain It Together: Prompt to Mesh
+
+### Goal
+Connect the Text-to-Image and Image-to-Mesh modules into one pipeline so that a single text prompt can generate a 3D mesh.
+
+### Work Completed
+
+1. Created `backend/app/pipeline/run_pipeline.py` to connect the two existing pipeline modules.
+2. Implemented the `generate_mesh(prompt, job_dir)` function.
+3. Connected `text_to_image()` from `text2image.py` to generate the input image.
+4. Connected `image_to_mesh()` from `image2mesh.py` to generate the 3D mesh.
+5. Added stage-wise execution timing using Python's `time.perf_counter()`.
+6. Added Python logging to monitor pipeline stages.
+7. Added automatic output directory creation.
+8. Added GPU memory cleanup after the text-to-image stage to release SDXL Turbo before loading TripoSR.
+9. Added triangle counting using Trimesh.
+10. Added `result.json` to store generated file paths, triangle count and execution timings.
+11. Added a command-line interface using `argparse`.
+
+### Model and Environment Testing
+
+- Successfully loaded the TripoSR model on a Tesla T4 GPU.
+- TripoSR model checkpoint downloaded successfully (approximately 1.68 GB).
+- Reported GPU memory allocation after loading TripoSR: approximately 1.56 GB.
+- Installed and verified the required dependencies, including `rembg`, `trimesh`, `einops`, `omegaconf`, `antlr4-python3-runtime` and `torchmcubes`.
+- Created and verified `backend/requirements-colab.txt` to record compatible Colab package versions.
+- Successfully checked the Python syntax of `run_pipeline.py`.
+
+### First Pipeline Test
+
+Test prompt: `a wooden treasure chest`
+
+Attempted command:
+
+```bash
+python -m app.pipeline.run_pipeline "a wooden treasure chest"
+```
+
+The first complete run was interrupted by a Colab environment issue. SDXL Turbo model components were downloaded, but pipeline initialization encountered a PEFT/Accelerate compatibility error.
+
+The Colab runtime subsequently reached its GPU usage limit and reset, removing temporary files from `/content`. The project files were restored from GitHub.
+
+### Current Status
+
+- [x] Create the pipeline orchestrator.
+- [x] Implement `generate_mesh(prompt, job_dir)`.
+- [x] Add logging and stage timings.
+- [x] Add GPU memory management.
+- [x] Add command-line interface.
+- [x] Verify Python syntax.
+- [x] Commit the pipeline scaffold to GitHub.
+- [ ] Resolve the SDXL Turbo compatibility issue.
+- [ ] Successfully generate `image.png` from a text prompt.
+- [ ] Successfully generate `mesh_raw.obj`.
+- [ ] Test all 10 sample prompts.
+- [ ] Record recognition results, execution time and triangle count in `docs/week1_results.md`.
+
+### Next Steps
+
+1. Resolve the remaining SDXL Turbo and Accelerate compatibility issue.
+2. Execute the complete prompt-to-mesh pipeline on a Colab GPU.
+3. Inspect generated OBJ files in Blender.
+4. Test all 10 required prompts.
+5. Record results in `docs/week1_results.md`.
+6. Complete the final Day 5 GitHub commit.
+
+### GitHub Checkpoint
+
+Commit:
+
+`chore: add Day 5 pipeline orchestrator scaffold`
+
+Status: Pipeline implementation and testing are still in progress.
+
+### Conclusion
+
+The two individual generation modules have been integrated into a pipeline structure. TripoSR model loading has been verified successfully, and the pipeline code has passed syntax validation. The remaining milestone is a successful end-to-end text-to-3D generation run.
+
+
+## Day 6 — React Three Fiber 3D Viewer
+
+### Completed
+- Created React frontend using Vite.
+- Installed Three.js, React Three Fiber and Drei.
+- Created Viewer.jsx using OBJLoader.
+- Added ambient and directional lighting.
+- Implemented OrbitControls for rotation and zoom.
+- Copied samples/box.obj into frontend/public/samples/.
+- Successfully rendered the OBJ model in the browser.
+
+### Testing
+- Local development server: http://localhost:5173/
+- Test model: box.obj
+- Rendering status: Successful
+
+### Note
+box.obj is being used as a temporary test model.
+It will be replaced with a generated PolyGen model after Day 5 is completed.
+
