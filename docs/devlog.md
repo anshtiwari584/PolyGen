@@ -536,3 +536,28 @@ Generate front and back depth maps from a 3D mesh using Open3D ray casting.
 - [x] Render front depth map
 - [x] Render back depth map
 - [x] Save both depth images
+
+## Day 13 — ControlNet Depth-Conditioned Texture Experiment
+
+### Goal
+Experiment with Stable Diffusion 1.5 and Depth ControlNet
+to generate front and back texture images guided by Day 12 depth maps.
+
+### Progress
+- Day 12 front and back depth maps are available.
+- Reviewed the ControlNet texturing workflow.
+- Prepared the project for the Tier B texture experiment.
+- ControlNet model installation and texture generation are pending.
+
+### Planned Work
+- Create experimental branch `tier-b-texture`.
+- Load Stable Diffusion 1.5 with Depth ControlNet.
+- Generate front and back texture images.
+- Test five objects and evaluate silhouette consistency.
+
+### Status
+- [x] Review Day 13 workflow
+- [ ] Create experimental branch
+- [ ] Load ControlNet models
+- [ ] Generate front and back textures
+- [ ] Evaluate five objects
