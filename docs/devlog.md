@@ -494,3 +494,45 @@ A genuine TripoSR colour-baking test remains pending until the complete Day 5 AI
 - [x] React GLB viewer
 - [x] Browser visualization
 - [x] Three screenshots captured
+
+
+## Day 12 — Depth Map Rendering with Open3D
+
+### Goal
+Generate front and back depth maps from a 3D mesh using Open3D ray casting.
+
+### Completed
+- Installed Open3D 0.20.0 in Google Colab.
+- Created `backend/app/pipeline/texture_project.py`.
+- Implemented `make_camera()` for camera positioning.
+- Implemented `render_depth()` using Open3D RaycastingScene.
+- Loaded the Day 11 UV-unwrapped sphere as the test mesh.
+- Rendered the front depth map using yaw = 0 degrees.
+- Rendered the back depth map using yaw = 180 degrees.
+- Saved both 512x512 depth images.
+
+### Test Results
+
+| Metric | Front | Back |
+|---|---:|---:|
+| Image size | 512 x 512 | 512 x 512 |
+| Valid rays | 59,008 | 58,975 |
+| Rendering | Successful | Successful |
+
+### Output Files
+- `docs/depth_maps/sphere_depth_front.png`
+- `docs/depth_maps/sphere_depth_back.png`
+
+### Important Notes
+- Tested using the synthetic-colour sphere from Day 11.
+- The front and back views are similar because the sphere is symmetrical.
+- Rendering on a TripoSR-generated asymmetric object remains pending.
+
+### Day 12 Status
+- [x] Install Open3D
+- [x] Create texture_project.py
+- [x] Implement camera positioning
+- [x] Implement depth rendering
+- [x] Render front depth map
+- [x] Render back depth map
+- [x] Save both depth images
