@@ -561,3 +561,52 @@ to generate front and back texture images guided by Day 12 depth maps.
 - [ ] Load ControlNet models
 - [ ] Generate front and back textures
 - [ ] Evaluate five objects
+
+## Day 13 — ControlNet Depth-Conditioned Texture Experiment
+
+### Goal
+Generate front and back texture images using Stable Diffusion 1.5
+and Depth ControlNet, guided by depth maps.
+
+### Environment
+- GPU: NVIDIA Tesla T4
+- PyTorch: 2.14.1
+- Diffusers: 0.32.2
+- Transformers: 4.48.3
+- Open3D: 0.20.0
+- Resolution: 512 x 512
+- Inference steps: 25
+- Guidance scale: 7.5
+
+### Completed
+- Created experimental branch: tier-b-texture.
+- Loaded Stable Diffusion 1.5 and Depth ControlNet.
+- Prepared five test objects: sphere, box, cylinder, cone and pyramid.
+- Generated 10 front/back depth maps.
+- Generated 10 front/back ControlNet texture images.
+- Created a 20-image comparison.
+- Recorded visual evaluation in evaluation.md.
+
+### Evaluation
+- Sphere: Good shape recognition.
+- Box: Weak front/back consistency.
+- Cylinder: Good shape recognition.
+- Cone: Partial success.
+- Pyramid: Partial success.
+
+### Limitations
+- Generated images contain backgrounds, lighting and shadows.
+- Some outputs contain unwanted text or surrounding objects.
+- Front/back appearance is not consistently matched.
+- Generated images are projections, not UV-aligned textures.
+- They have not been integrated into a textured GLB.
+- Tests use primitive synthetic geometry, not five TripoSR-generated assets.
+
+### Day 13 Status
+- [x] ControlNet environment setup
+- [x] Front/back depth maps for five objects
+- [x] Front/back texture generation
+- [x] Visual comparison
+- [x] Evaluation documentation
+- [ ] Improve texture consistency
+- [ ] Integrate generated images into UV meshes
